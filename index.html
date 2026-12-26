@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rekap 2026 Kita 💖</title>
+<title>Buat Kamu 💖</title>
 <style>
 *{box-sizing:border-box;font-family:Georgia,serif}
-body{margin:0;background:#1e1b4b;color:#fff;min-height:100vh;overflow:hidden;text-align:center}
-.slide{display:none;min-height:100vh;padding:60px 24px 90px;flex-direction:column;justify-content:center;align-items:center;animation:masuk .5s}
+body{margin:0;background:#000;color:#fff;min-height:100vh;overflow:hidden;text-align:center}
+#latar{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#gelap{position:fixed;inset:0;background:#1e1b4bcc;z-index:1}
+.slide{display:none;min-height:100vh;padding:60px 24px 90px;flex-direction:column;justify-content:center;align-items:center;animation:masuk .5s;position:relative;z-index:2}
 .slide.aktif{display:flex}
 @keyframes masuk{from{opacity:0;transform:translateY(20px)}to{opacity:1}}
 h1{font-size:64px;color:#fbbf24;margin:8px}
@@ -16,59 +18,56 @@ h2{font-size:34px;line-height:1.2}
 .kecil{letter-spacing:3px;font-size:12px;text-transform:uppercase;opacity:.8}
 .note{background:#fef9c3;color:#333;padding:20px;border-radius:6px;transform:rotate(-2deg);max-width:340px;font-style:italic;box-shadow:0 10px 30px #0006;margin:20px}
 button{background:#fff7ed;color:#1e1b4b;border:0;padding:14px 22px;border-radius:999px;font-weight:800;font-size:16px;margin:6px;width:min(320px,90vw);cursor:pointer}
-button:active{transform:scale(.97)}
 input{font-size:32px;text-align:center;width:180px;padding:12px;border-radius:16px;border:0;letter-spacing:8px}
 .gift{font-size:110px;animation:goyang 1.2s infinite;cursor:pointer}
 @keyframes goyang{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.05)}}
 .polaroid{background:#fff;color:#333;padding:14px 14px 34px;transform:rotate(-2deg);box-shadow:0 15px 40px #0007;max-width:320px}
-.polaroid .foto{height:260px;display:flex;align-items:center;justify-content:center;font-size:90px;background:linear-gradient(180deg,#312e81,#db2777);overflow:hidden}
+.polaroid .foto{height:260px;display:flex;align-items:center;justify-content:center;font-size:90px;background:#000;overflow:hidden}
 .polaroid .foto img{width:100%;height:100%;object-fit:cover}
+.polaroid .foto.utuh img{object-fit:contain}
 #bar{position:fixed;top:14px;left:16px;right:16px;height:4px;background:#ffffff33;border-radius:9px;z-index:9}
 #isiBar{height:100%;background:#fff;width:0;border-radius:9px;transition:.3s}
-#hint{position:fixed;bottom:18px;left:0;right:0;font-size:13px;opacity:.75}
+#hint{position:fixed;bottom:18px;left:0;right:0;font-size:13px;opacity:.75;z-index:9}
 </style>
 </head>
 <body>
+<video id="latar" src="fotoo-1.mp4" autoplay muted loop playsinline></video>
+<div id="gelap"></div>
 <div id="bar"><div id="isiBar"></div></div>
 <div id="app"></div>
 <div id="hint">ketuk kanan: lanjut • ketuk kiri: kembali</div>
-
 <script>
 const namaDia="Sayang", namaLu="Aku", password="2026";
 const nomorWA="6281930553203";
-
 const slides=[
 `<div class="gift" onclick="next()">🎁</div><div class="note">Untuk ${namaDia}<br>dari ${namaLu}</div><p class="kecil">Ketuk kadonya</p>`,
 `<p class="kecil">Masukin kodenya dulu</p><h2>🔐</h2><input id="pin" type="tel" maxlength="4" placeholder="••••"><br><button onclick="cekPin()">Buka</button><p id="salah"></p>`,
-`<p class="kecil">Sebuah kado dari ${namaLu}</p><h2>Untuk ${namaDia}</h2><p><i>Isinya rekap setahun kita. Geser pelan-pelan, satu kartu satu cerita.</i></p><button onclick="next()">Buka rekapnya →</button>`,
-`<h1>2026</h1><p class="kecil">${namaDia} & ${namaLu}</p><h2><i>Tahun ini, kita...</i></h2><p>...dan maaf, tadi aku clear chat kita. HP-ku penuh.<br>Tapi sebelum hilang, semuanya aku baca ulang dan aku catat di sini.</p>`,
+`<p class="kecil">Sebuah kado dari ${namaLu}</p><h2>Untuk ${namaDia}</h2><p><i>aku bikin ini khusus buat kamu sayanggg, geser pelan pelan yaa</i></p><button onclick="next()">Buka →</button>`,
+`<h1>2026</h1><p class="kecil">${namaDia} & ${namaLu}</p><h2><i>tahun ini kita...</i></h2><p>makasih ya sayanggg udah nemenin aku sejauh ini, udah sabar sama aku, udah selalu ada buat aku</p>`,
 `<p class="kecil">Coba tebak dulu</p><div class="angka">???</div><h2><i>kali kita ketik kangen</i></h2><button onclick="tebak(this,5)">5</button><button onclick="tebak(this,16)">16</button><button onclick="tebak(this,100)">100</button>`,
-`<p class="kecil">Tahun ini, dalam angka</p><div class="angka" id="hitung">0</div><h2><i>kali kita ketik kangen</i></h2><div class="note">Cuma 16 kali di chat. Sisanya kita tahan-tahan, padahal aslinya kangen terus.</div>`,
-`<p class="kecil">Tahun ini, dalam angka</p><div class="angka">48</div><h2><i>voice note ketawamu</i></h2><div class="note">Semua voice note ketawamu. Yang paling lucu jam dua pagi, kamu ketawa sampai batuk.</div>`,
-`<p class="kecil">Koleksi favoritku</p><h2><i>Pap lucu dari kamu</i></h2><div class="polaroid"><div class="foto"><img src="IMG_9796.png"></div><p><i>pap andalan</i></p></div><div class="note">Pap lucu kamu itu obat badmood paling ampuh. Yang muka jelek-jelekan itu, aku simpen semua, nggak ada yang aku hapus.</div>`,
+`<p class="kecil">Tahun ini, dalam angka</p><div class="angka" id="hitung">0</div><h2><i>kali kita ketik kangen</i></h2><div class="note">cuma 16 kali di chat sayanggg, sisanya aku tahan tahan padahal aslinya kangen kamu terus</div>`,
+`<p class="kecil">Tahun ini, dalam angka</p><div class="angka">48</div><h2><i>voice note ketawamu</i></h2><div class="note">makasih ya buat semua ketawa kamu, yang paling lucu jam dua pagi itu kamu ketawa sampe batuk, itu favorit aku banget</div>`,
+`<p class="kecil">ehh sayanggg</p><h2><i>kamu mau liatt orangg cantikk enggaa</i></h2><button onclick="next()">mauu</button><button onclick="next()">mauu bangett</button>`,
+`<div class="polaroid"><div class="foto"><img src="IMG_9796.png"></div><p><i>pap andalan</i></p></div><div class="note">liatt nihh udahh cantikk lucuuu gemesss lagii jadii makinn sayangg akuuu</div>`,
 `<p class="kecil">Coba tebak dulu</p><h2><i>Kalimat yang paling sering kamu kirim</i></h2><button onclick="next()">“Udah makan?”</button><button onclick="next()">“Sayang”</button><button onclick="next()">“Lagi apaa”</button>`,
-`<p class="kecil">Paling sering</p><h2>“Lagi apaa”</h2><div class="note">Hampir tiap hari kamu nanya itu. Jawabanku selalu sama: lagi mikirin kamu.</div>`,
-`<p class="kecil">Tahun ini, dalam angka</p><div class="angka" style="color:#fbbf24">106</div><h2><i>jam teleponan</i></h2><div class="note">106 jam denger suara kamu. Termasuk yang sama-sama diam, tapi nggak ada yang mau matiin duluan.</div>`,
-`<h2><i>Dan sekarang...</i></h2><h1 style="font-size:44px">3 momen<br>teratas kita</h1><p>3 &nbsp; 2 &nbsp; <b style="color:#fbbf24;font-size:28px">1</b></p><p class="kecil">Dihitung mundur sampai nomor satu</p>`,
-`<p class="kecil">Momen #3</p><div class="polaroid"><div class="foto"><img src="IMG_9182.jpeg"></div><p><i>Jalan pertama berdua</i></p></div><p><i>Kamu senyum terus, aku pura-pura santai padahal deg-degan.</i></p>`,
-`<p class="kecil">Momen #2</p><div class="polaroid"><div class="foto">📞</div><p><i>Telepon sampai ketiduran</i></p></div><p><i>Bangun-bangun HP panas, tapi hatinya anget.</i></p>`,
-`<h2><i>Dan momen nomor satu kita tahun ini...</i></h2><h1>#1</h1><button onclick="next()">Ketuk untuk membuka</button>`,
-`<p class="kecil">Momen #1</p><div class="polaroid"><div class="foto">🌃💖</div><p><i>Malam itu</i></p></div><p><i>Waktu kamu bilang, “aku mau terus sama kamu.”</i></p>`,
-`<h1>2027</h1><h2><i>Selamat tahun baru, ${namaDia}!</i></h2><p>🎆 ✨ 🎇</p><button onclick="next()">Ketuk langitnya</button>`,
-`<h1 style="font-size:48px">2027</h1><div class="note" style="text-align:left"><b>Janjiku untuk 2027</b><br><br>Chat-nya boleh hilang, kita jangan. Mulai hari ini kita isi lagi dari awal, pelan-pelan. Aku mau semuanya sama kamu, ${namaDia}.<br><br><span style="float:right">— ${namaLu}</span></div><button onclick="balas()">💬 Balas ke WA aku</button>`
+`<p class="kecil">Paling sering</p><h2>“Lagi apaa”</h2><div class="note">hampir tiap hari kamu nanya itu, makasih ya udah selalu nyariin aku, jawaban aku selalu sama lagi mikirin kamu</div>`,
+`<p class="kecil">Tahun ini, dalam angka</p><div class="angka" style="color:#fbbf24">106</div><h2><i>jam teleponan</i></h2><div class="note">106 jam denger suara kamu sayanggg, makasih ya udah nemenin aku selama itu</div>`,
+`<h2><i>Dan sekarang...</i></h2><h1 style="font-size:44px">2 momen<br>teratas kita</h1><p>2 &nbsp; <b style="color:#fbbf24;font-size:28px">1</b></p>`,
+`<p class="kecil">Momen #2</p><div class="polaroid"><div class="foto"><img src="IMG_9182.jpeg"></div><p><i>Jalan pertama berdua</i></p></div><p><i>makasih ya udah mau jalan sama aku hari itu, kamu senyum terus aku pura pura santai padahal deg degan</i></p>`,
+`<p class="kecil">Momen #1</p><div class="polaroid"><div class="foto utuh"><img src="IMG_9808.jpeg"></div><p><i>Telepon sampai ketiduran</i></p></div><p><i>makasih ya udah nemenin sampe aku ketiduran</i></p>`,
+`<h1>2027</h1><h2><i>selamat tahun baru sayanggg!</i></h2><p>🎆 ✨ 🎇</p><button onclick="next()">Ketuk langitnya</button>`,
+`<h1 style="font-size:48px">2027</h1><div class="note" style="text-align:left">makasih ya sayanggg udah sama aku sampe sekarang, udah sabar, udah selalu ada buat aku<br><br>semoga kita bisa sama sama terus ya sayanggg<br><br><span style="float:right">— ${namaLu}</span></div><button onclick="balas()">💬 Balas ke WA aku</button>`
 ];
-
-let i=0;
+let i=0, terkunci=true;
 function render(){app.innerHTML=`<section class="slide aktif">${slides[i]}</section>`;isiBar.style.width=((i+1)/slides.length*100)+"%";if(slides[i].includes('id="hitung"'))hitungNaik()}
-function next(){if(i<slides.length-1){i++;render()}}
+function next(){if(i===1&&terkunci)return;if(i<slides.length-1){i++;render()}}
 function prev(){if(i>0){i--;render()}}
-function cekPin(){if(document.getElementById("pin").value===password)next();else document.getElementById("salah").innerText="Salah 🥺 coba tahun ini"}
+function cekPin(){if(document.getElementById("pin").value===password){terkunci=false;next()}else document.getElementById("salah").innerText="salah sayanggg coba tahun ini"}
 function tebak(btn,angka){btn.innerText=angka+" — "+(angka===16?"tepat! 💖":"meleset dikit 🤭");setTimeout(next,900)}
 function hitungNaik(){let n=0,el=document.getElementById("hitung");let t=setInterval(()=>{n+=1;if(n>=16){n=16;clearInterval(t)}el.innerText=n},80)}
-function balas(){let teks="Aku udah buka rekap 2026 kita 😭💖 chatnya boleh hilang, kita jangan ya";window.open("https://wa.me/"+nomorWA+"?text="+encodeURIComponent(teks))}
+function balas(){let teks="aku udah buka kadonya sayanggg 😭💖";window.open("https://wa.me/"+nomorWA+"?text="+encodeURIComponent(teks))}
 document.body.addEventListener("click",e=>{if(e.target.closest("button,input,.gift"))return;e.clientX>innerWidth/2?next():prev()});
 render();
 </script>
 </body>
 </html>
-
